@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from shiny import reactive, ui
 
-from .common import tier_badge
+from .common import DATA_RESPONSIBILITY, NOT_ACP, tier_badge
 
 CARDS = [
     dict(
@@ -255,11 +255,12 @@ def home_ui():
     )
     return ui.div(
         ui.div(
-            ui.h2("Make sense of the ACP In-Training Exam"),
+            ui.h2("Make sense of your in-training exam results"),
             ui.p(
                 "Estimate the chance of passing ABIM, find knowledge gaps, and follow residents and classes over "
                 "time. Files stay in your browser session — nothing is stored."
             ),
+            ui.p(NOT_ACP, " ", DATA_RESPONSIBILITY, class_="home-independence"),
             class_="home-hero",
         ),
         ui.div(*cards, class_="home-grid"),

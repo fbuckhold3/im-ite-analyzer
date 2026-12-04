@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, and cite McDonald et al. (2020) for the ABIM pass-probability curves."
-title: "im-ite-analyzer: ACP IM-ITE and MKSAP analysis for internal medicine residency programs"
+title: "IM Residency Assessment Analyzer: in-training exam and MKSAP analysis for internal medicine residency programs"
 type: software
 authors:
   - family-names: Buckhold

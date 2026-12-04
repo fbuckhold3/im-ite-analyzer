@@ -1,10 +1,14 @@
-# im-ite-analyzer
+# IM Residency Assessment Analyzer
 
 [![CI](https://github.com/fbuckhold3/im-ite-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/fbuckhold3/im-ite-analyzer/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Analysis of the ACP Internal Medicine In-Training Examination (IM-ITE®) and MKSAP® question-bank
-use, for internal medicine residents and program directors.
+Analysis of internal medicine in-training knowledge assessment results (the ACP IM-ITE® score reports and rosters
+programs and residents already receive) and MKSAP® question-bank use, for internal medicine residents and program
+directors. Repository: `im-ite-analyzer` (name kept for existing links).
+
+> **This tool is independently developed and operated, is not an ACP product, and is not endorsed by ACP.**
+> Users are responsible for ensuring that uploading data complies with their institution's privacy and information-security requirements.
 
 **Created by Fred Buckhold** ([ORCID 0000-0001-9049-3870](https://orcid.org/0000-0001-9049-3870)).
 
@@ -68,5 +72,6 @@ If you use this software, please cite it (GitHub's **"Cite this repository"** bu
 Copyright 2026 Fred Buckhold. Licensed under the [Apache License 2.0](LICENSE). Redistributions must keep
 the [NOTICE](NOTICE) file, which carries the author credit and third-party attributions.
 
-IM-ITE® and MKSAP® are registered trademarks of the American College of Physicians. This project is not
-affiliated with or endorsed by ACP, ABIM or NBME.
+IM-ITE® and MKSAP® are registered trademarks of the American College of Physicians, used here only to name
+the files the tool reads. This project is independently developed and operated and is not affiliated with or
+endorsed by ACP, ABIM or NBME.

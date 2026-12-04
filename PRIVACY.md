@@ -11,6 +11,8 @@ This software is designed so that it never needs to keep them.
 - Downloads (reports, crosswalks) are generated in memory and sent only to you.
 
 **What you are responsible for**
+- Users are responsible for ensuring that uploading data complies with their institution's privacy and information-security requirements. This tool is independently developed and operated, is not an ACP product, and is not endorsed by ACP. ACP does not develop, manage or secure this platform and has not reviewed its privacy,
+  security or reliability.
 - Program directors: follow your institution's policies (e.g. FERPA in the U.S.) for sharing and storing
   the reports you download. The identified PD report contains resident-level data; the program summary
   is aggregate-only.

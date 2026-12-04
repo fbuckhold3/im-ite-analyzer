@@ -23,7 +23,7 @@ from ite_core.history import SMALL_N
 from ite_core.nomogram import DEFAULT_CUTOFFS, prob_label
 
 from . import plots
-from .common import DOI, ESTIMATE_CAVEAT, ORCID, REPO
+from .common import APP_NAME, DATA_RESPONSIBILITY, DOI, ESTIMATE_CAVEAT, NOT_ACP, ORCID, REPO
 from .items_tab import gap_legend, items_table, rank_legend
 
 CSS = """
@@ -726,7 +726,7 @@ def _program_name(ds, program) -> str:
 
 def build_report(ds, program, deidentified: bool, cutoffs=DEFAULT_CUTOFFS, outcomes=None) -> bytes:
     year = (ds.rosters.current_year if ds is not None else None) or (program or {}).get("exam_year") or ""
-    title = f"{year} ITE {'Program Summary' if deidentified else 'Program Report'}".strip()
+    title = f"{year} In-Training Exam Analysis — {'Program Summary' if deidentified else 'Program Report'}".strip()
     today = dt.date.today().isoformat()
     notice = (
         tags.div(
@@ -756,7 +756,7 @@ def build_report(ds, program, deidentified: bool, cutoffs=DEFAULT_CUTOFFS, outco
             if deidentified
             else "CONFIDENTIAL — contains resident-identifiable education records"
         )
-        + f" · {title} · im-ite-analyzer",
+        + f" · {title} · {APP_NAME} (not an ACP product)",
         class_="print-footer",
     )
     body = tags.body(
@@ -776,12 +776,15 @@ def build_report(ds, program, deidentified: bool, cutoffs=DEFAULT_CUTOFFS, outco
             *[s for s in sections if s is not None],
             _methods(deidentified),
             tags.footer(
-                f"Generated {today} with im-ite-analyzer · Created by Fred Buckhold (",
-                tags.a("ORCID", href=ORCID),
-                ") · ",
-                tags.a("Source", href=REPO),
-                " · IM-ITE® and MKSAP® are registered trademarks of the American College of Physicians; not "
-                "affiliated with or endorsed by ACP, ABIM or NBME.",
+                tags.p(tags.strong(f"{APP_NAME}. "), NOT_ACP, " ", DATA_RESPONSIBILITY),
+                tags.p(
+                    f"Generated {today} with {APP_NAME} · Created by Fred Buckhold (",
+                    tags.a("ORCID", href=ORCID),
+                    ") · ",
+                    tags.a("Source", href=REPO),
+                    " · IM-ITE® and MKSAP® are registered trademarks of the American College of Physicians, used "
+                    "here only to name the files analyzed; not affiliated with or endorsed by ACP, ABIM or NBME.",
+                ),
             ),
             class_="wrap",
         ),

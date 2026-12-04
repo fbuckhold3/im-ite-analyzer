@@ -17,6 +17,7 @@ from ite_core import board, history, mksap, pdf_reports, stats
 from ite_core.nomogram import DEFAULT_CUTOFFS
 from ite_core.roster import AREA_LABELS
 
+from .common import APP_NAME, DATA_RESPONSIBILITY, NOT_ACP
 from .items_tab import item_frame
 
 HEADER_FILL = PatternFill("solid", fgColor="E7F0FB")
@@ -283,7 +284,12 @@ def build_workbook(ds, program, cutoffs=DEFAULT_CUTOFFS) -> bytes:
             ("", ""),
         ]
         + [(name, desc) for name, _, desc in sheets]
-        + [("", ""), ("Created with", "im-ite-analyzer — github.com/fbuckhold3/im-ite-analyzer (Apache-2.0)")],
+        + [
+            ("", ""),
+            ("Created with", f"{APP_NAME} — github.com/fbuckhold3/im-ite-analyzer (Apache-2.0)"),
+            ("Not an ACP product", NOT_ACP),
+            ("Your responsibility", DATA_RESPONSIBILITY),
+        ],
         columns=["Item", "Description"],
     )
     buf = io.BytesIO()

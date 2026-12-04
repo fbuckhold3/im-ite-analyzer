@@ -1,5 +1,10 @@
 # im-ite-analyzer — Claude Code notes
 
+**Public name: "IM Residency Assessment Analyzer"** (`common.APP_NAME`; renamed Dec 2026 at ACP's request — never call
+it an ITE/ACP product). Repo slug `im-ite-analyzer` kept. ACP's two statements (`common.NOT_ACP`,
+`common.DATA_RESPONSIBILITY`) must stay verbatim on every page, upload area, report, PDF and workbook
+(`tests/test_independence.py`).
+
 Python app for ACP IM-ITE + MKSAP analysis, built for use by any internal medicine program and
 its residents. Plan + acceptance criteria: `docs/REVISION_SPEC.md`. Methods: `docs/METHODS.md`.
 Private, machine-local notes (if present): `CLAUDE.local.md`.

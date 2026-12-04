@@ -8,7 +8,14 @@ from shiny import ui
 
 from ite_core import nomogram
 
-REPO = "https://github.com/fbuckhold3/im-ite-analyzer"
+APP_NAME = "IM Residency Assessment Analyzer"
+REPO = "https://github.com/fbuckhold3/im-ite-analyzer"  # repository slug kept; the tool's name is APP_NAME
+# Wording requested by ACP (December 2026) — keep verbatim wherever the tool or uploads are presented.
+NOT_ACP = "This tool is independently developed and operated, is not an ACP product, and is not endorsed by ACP."
+DATA_RESPONSIBILITY = (
+    "Users are responsible for ensuring that uploading data complies with their institution's privacy and "
+    "information-security requirements."
+)
 ORCID = "https://orcid.org/0000-0001-9049-3870"
 DOI = "https://doi.org/10.1097/ACM.0000000000003382"
 
@@ -85,6 +92,10 @@ def privacy_note():
         "Uploads are processed in memory for this browser session only — never stored, logged or shared — "
         "and are gone when you close the tab. ",
         ui.a("Details", href=f"{REPO}/blob/main/PRIVACY.md", target="_blank", rel="noopener"),
+        ui.tags.br(),
+        ui.tags.strong(DATA_RESPONSIBILITY),
+        " ",
+        NOT_ACP,
         class_="privacy-note",
         role="note",
     )
@@ -134,11 +145,12 @@ def footer():
             " · Apache-2.0 · ",
             ui.a("Privacy", href=f"{REPO}/blob/main/PRIVACY.md", target="_blank", rel="noopener"),
         ),
+        ui.div(ui.strong(f"{APP_NAME}. "), NOT_ACP, " ", DATA_RESPONSIBILITY, class_="independence"),
         ui.div(citation(short=True)),
         ui.div(
             "Educational use only — not for promotion or remediation decisions. IM-ITE® and MKSAP® are "
-            "registered trademarks of the American College of Physicians; this tool is not affiliated with "
-            "or endorsed by ACP, ABIM or NBME.",
+            "registered trademarks of the American College of Physicians, used here only to name the files the "
+            "tool reads; the tool is not affiliated with or endorsed by ACP, ABIM or NBME.",
             class_="fine-print",
         ),
         class_="app-footer",

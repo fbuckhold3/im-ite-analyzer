@@ -1,4 +1,4 @@
-"""im-ite-analyzer — Shiny app entry point.
+"""IM Residency Assessment Analyzer (repo: im-ite-analyzer) — Shiny app entry point.
 
 Run locally:  .venv/bin/shiny run app.py --reload
 """
@@ -11,7 +11,7 @@ from shiny import App, ui
 
 from modules.board import board_server, board_ui
 from modules.calculator import calculator_server, calculator_ui
-from modules.common import REPO, citation, footer, how_to_read
+from modules.common import APP_NAME, DATA_RESPONSIBILITY, NOT_ACP, REPO, citation, footer, how_to_read
 from modules.home import home_server, home_ui
 from modules.items_tab import items_server, items_ui
 from modules.mksap_tab import mksap_server, mksap_ui
@@ -29,9 +29,11 @@ def about_panel():
     return ui.div(
         ui.h3("About this tool"),
         ui.p(
-            "im-ite-analyzer helps internal medicine residents and program directors make sense of ACP "
-            "In-Training Examination (IM-ITE®) results and MKSAP® question-bank use."
+            f"{APP_NAME} helps internal medicine residents and program directors make sense of in-training "
+            "knowledge assessment results (the ACP IM-ITE® score reports and rosters they already receive) and "
+            "MKSAP® question-bank use."
         ),
+        ui.p(ui.strong(NOT_ACP), " ", DATA_RESPONSIBILITY, class_="independence"),
         ui.tags.ul(
             ui.tags.li(ui.strong("Quick estimate"), " — estimated chance of passing ABIM from your percent correct."),
             ui.tags.li(
@@ -89,11 +91,11 @@ app_ui = ui.page_navbar(
         value="program",
     ),
     ui.nav_panel("About", about_panel(), value="about"),
-    title="IM-ITE Analyzer",
+    title=APP_NAME,
     id="nav",
     header=ui.include_css(WWW / "app.css"),
     footer=footer(),
-    window_title="IM-ITE Analyzer",
+    window_title=APP_NAME,
     lang="en",
     fillable=False,
 )

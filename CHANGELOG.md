@@ -4,6 +4,13 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- **Renamed to IM Residency Assessment Analyzer** at ACP's request, so it is not mistaken for an ACP or IM-ITE
+  product (the repository slug `im-ite-analyzer` is unchanged so existing links keep working). Report titles now
+  read "In-Training Exam Analysis — Program Report / Summary"; the Home heading no longer says "ACP In-Training
+  Exam".
+- ACP's requested statements now appear on every app page (footer), above both upload areas, in both HTML reports,
+  the resident PDF, the Excel workbook, README, NOTICE and PRIVACY: "This tool is independently developed and operated, is not an ACP product, and is not endorsed by ACP." and "Users are responsible for ensuring that uploading data complies with their institution's privacy and information-security requirements."
 ### Added
 - **Board outcomes** (new section): drop ABIM's Examination Results report and/or Program Data Report (PDF) on
   Upload & Align. Takers are linked to graduates' ITE records by name (manual linking for the rest) and the section

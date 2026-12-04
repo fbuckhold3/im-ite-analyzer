@@ -1,7 +1,7 @@
 # Getting your program's MKSAP export
 
 MKSAP Digital exports are available to **program administrators**. Individual residents cannot export
-their own question-level data, so MKSAP analysis in im-ite-analyzer is program-level only
+their own question-level data, so MKSAP analysis in the IM Residency Assessment Analyzer is program-level only
 (Program analysis → Upload & Align).
 
 ## Which export?

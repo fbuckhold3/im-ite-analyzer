@@ -28,6 +28,7 @@ from ite_core import board, individual
 from ite_core.nomogram import DEFAULT_CUTOFFS, prob_label
 
 from . import static_charts
+from .common import APP_NAME, DATA_RESPONSIBILITY, NOT_ACP
 
 INK, SOFT, RULE = colors.HexColor("#1f2328"), colors.HexColor("#57606a"), colors.HexColor("#d8dee4")
 TIER_COLOR = {"High": "#b3261e", "Intermediate": "#8a5a00", "Low": "#0b6e4f"}
@@ -360,15 +361,9 @@ def resident_pdf(content: dict, cutoffs=DEFAULT_CUTOFFS) -> bytes:
         canvas.setFont("Helvetica", 7)
         canvas.setFillColor(SOFT)
         left = 0.7 * inch
-        canvas.drawString(
-            left, 0.52 * inch, f"Confidential education record · generated {generated} with im-ite-analyzer"
-        )
-        canvas.drawString(
-            left,
-            0.38 * inch,
-            "Created by Fred Buckhold · IM-ITE® is a registered trademark of the "
-            "American College of Physicians; not affiliated with or endorsed by ACP.",
-        )
+        canvas.drawString(left, 0.52 * inch, f"Confidential education record · generated {generated} with {APP_NAME}")
+        canvas.drawString(left, 0.38 * inch, f"{NOT_ACP} IM-ITE® is a registered trademark of ACP.")
+        canvas.drawString(left, 0.24 * inch, f"{DATA_RESPONSIBILITY} Created by Fred Buckhold.")
         canvas.drawRightString(letter[0] - 0.7 * inch, 0.52 * inch, f"Page {doc.page}")
         canvas.restoreState()
 
@@ -380,8 +375,8 @@ def resident_pdf(content: dict, cutoffs=DEFAULT_CUTOFFS) -> bytes:
         rightMargin=0.7 * inch,
         topMargin=0.6 * inch,
         bottomMargin=0.75 * inch,
-        title=f"ITE report — {s.get('name') or 'Resident'}",
-        author="im-ite-analyzer",
+        title=f"In-training exam analysis — {s.get('name') or 'Resident'}",
+        author=APP_NAME,
     )
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buf.getvalue()

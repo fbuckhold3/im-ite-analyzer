@@ -1,6 +1,6 @@
 # Methods
 
-How every number in im-ite-analyzer is computed, and the limits of each. Code references are to `ite_core/`.
+How every number in the IM Residency Assessment Analyzer is computed, and the limits of each. Code references are to `ite_core/`.
 
 ## 1. ABIM pass-probability estimate (`nomogram.py`)
 

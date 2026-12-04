@@ -1,4 +1,4 @@
-# im-ite-analyzer — Product Spec
+# IM Residency Assessment Analyzer (repo: im-ite-analyzer) — Product Spec
 
 Status: v0.1 (core library built) · Author: Fred Buckhold
 
@@ -117,7 +117,7 @@ gain % correct and lose percentile).
 7. ✅ Item gaps + report downloads (annotated-PDF copy skipped: PyMuPDF is AGPL).
 
 **Out of scope (decided 2026-10-20):** splitting the composite score-report PDF and emailing residents their
-reports. im-ite-analyzer is an analyzer only; it never sends email or prepares mailings.
+reports. The IM Residency Assessment Analyzer is an analyzer only; it never sends email or prepares mailings.
 
 ## 8. Open questions
 - One program per session, or allow comparing programs?

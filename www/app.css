@@ -381,3 +381,8 @@ body { background: var(--page); }
 .sf-remove:focus-visible { outline: 3px solid var(--bs-primary); outline-offset: 1px; }
 .oc-link-controls { display: flex; gap: .5rem; align-items: center; }
 .oc-sugg { margin-left: .4rem; font-size: .72rem; }
+
+/* ACP-requested independence / data-responsibility statements */
+.independence { font-size: .85rem; color: var(--ink); }
+.home-independence { font-size: .9rem; color: var(--ink-soft); max-width: 44rem; margin: .5rem auto 0; }
+.privacy-note strong + strong { font-weight: 600; }

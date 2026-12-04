@@ -1,7 +1,7 @@
 [project]
 name = "im-ite-analyzer"
 version = "0.1.0"
-description = "ACP IM-ITE and MKSAP analysis for internal medicine residents and program directors"
+description = "IM Residency Assessment Analyzer: in-training exam and MKSAP analysis for IM residents and programs (not an ACP product)"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
